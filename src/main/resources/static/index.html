@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MusicTwin</title>
+    <link rel="stylesheet" href="/style.css">
+    <script defer src="/script.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="container" aria-label="Main navigation">
+            <a class="brand" href="/">MusicTwin</a>
+            <div class="nav-links">
+                <a href="/" aria-current="page">Twin finder</a>
+                <a href="/analysis.html">Algorithm analysis</a>
+            </div>
+        </nav>
+    </header>
+    <main class="container" id="finder">
+        <section class="intro">
+            <h1>Find your music twin</h1>
+            <p>Pick 5 to 20 artists you love to find listeners with similar music taste in the Last.fm 2K dataset.</p>
+        </section>
+
+        <form id="match-form">
+            <div class="picker">
+                <section class="panel" aria-labelledby="artist-heading">
+                    <h2 id="artist-heading">Search artists</h2>
+                    <label class="visually-hidden" for="artist-search">Artist name</label>
+                    <input id="artist-search" type="search" placeholder="Search by artist name" autocomplete="off">
+                    <p id="artist-status" class="muted" role="status">Loading artists…</p>
+                    <ul class="artist-list" id="artist-results" aria-label="Artist search results"></ul>
+                </section>
+                <section class="panel selected-panel" aria-labelledby="selected-heading">
+                    <h2 id="selected-heading">Your artists <span class="count" id="selection-count" aria-live="polite">0 / 20</span></h2>
+                    <p id="selection-help" class="muted">Choose at least five artists to search.</p>
+                    <ul id="selection" class="selection" aria-label="Selected artists"></ul>
+                    <details class="options">
+                        <summary>Algorithm options</summary>
+                        <div class="fields">
+                            <label>Search method
+                                <select id="search-method">
+                                    <option value="INDEXED">Inverted index</option>
+                                    <option value="BRUTE_FORCE">Brute force</option>
+                                </select>
+                            </label>
+                            <label>Similarity
+                                <select id="similarity-method">
+                                    <option value="JACCARD">Jaccard</option>
+                                    <option value="COSINE">Binary cosine</option>
+                                </select>
+                            </label>
+                        </div>
+                    </details>
+                    <button id="find-button" class="primary" type="submit" disabled>Find My Music Twin</button>
+                </section>
+            </div>
+        </form>
+
+        <section class="results" aria-labelledby="match-heading">
+            <h2 id="match-heading">Your matches</h2>
+            <p class="muted">Similarity measures artist overlap. Listener names are display labels based on dataset IDs.</p>
+            <p id="match-status" role="status">Select your artists to get started.</p>
+            <div id="matches" class="match-list"></div>
+        </section>
+    </main>
+    <footer class="container">CSS 222 Algorithms · <a href="https://grouplens.org/datasets/hetrec-2011/">Last.fm HetRec 2011</a></footer>
+</body>
+</html>

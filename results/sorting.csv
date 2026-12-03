@@ -1,0 +1,9 @@
+users,algorithm,inputs,matches,comparisons,average_ms,median_ms,correct
+100,Quick Sort,30,420,2185,0.078186,0.068100,true
+100,Merge Sort,30,420,1055,0.088871,0.090700,true
+500,Quick Sort,30,2075,17420,0.809400,0.785300,true
+500,Merge Sort,30,2075,8697,0.742929,0.733200,true
+1000,Quick Sort,30,5177,52429,2.013914,2.012300,true
+1000,Merge Sort,30,5177,25746,1.927257,1.897600,true
+1892,Quick Sort,30,9507,107981,1.186543,1.186100,true
+1892,Merge Sort,30,9507,51879,1.085900,1.084600,true

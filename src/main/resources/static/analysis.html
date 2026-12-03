@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Algorithm Analysis · MusicTwin</title>
+    <link rel="stylesheet" href="/style.css">
+    <script defer src="/script.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="container" aria-label="Main navigation">
+            <a class="brand" href="/">MusicTwin</a>
+            <div class="nav-links">
+                <a href="/">Twin finder</a>
+                <a href="/analysis.html" aria-current="page">Algorithm analysis</a>
+            </div>
+        </nav>
+    </header>
+    <main class="container" id="analysis">
+        <section class="intro">
+            <h1>Algorithm analysis</h1>
+            <p>Explore the listener graph, music communities, greedy matching, and benchmark results from Last.fm 2K.</p>
+        </section>
+        <p id="analysis-status" role="status">Loading the listener graph and communities…</p>
+        <section id="graph-section" class="panel analysis-section" hidden>
+            <h2>Dataset and graph</h2>
+            <dl id="graph-stats" class="stats"></dl>
+            <figure>
+                <svg id="graph" viewBox="0 0 560 420" role="img" aria-labelledby="graph-title graph-description">
+                    <title id="graph-title">Sample of the listener compatibility graph</title>
+                    <desc id="graph-description">Numbered circles are listeners. Lines are Jaccard similarities that meet the graph threshold.</desc>
+                </svg>
+                <figcaption id="graph-caption" class="muted"></figcaption>
+            </figure>
+        </section>
+        <div class="analysis-grid">
+            <section id="community-section" class="panel analysis-section" hidden>
+                <h2>Music communities</h2>
+                <p class="muted">Listeners in a community can be linked through other listeners. Two members may have no direct edge.</p>
+                <p id="community-summary"></p>
+                <div id="community-table"></div>
+            </section>
+            <section id="pair-section" class="panel analysis-section" hidden>
+                <h2>Greedy matching</h2>
+                <p class="muted">Greedy matching takes the strongest available edge. The result may fall short of the global optimum.</p>
+                <p id="pair-summary"></p>
+                <div id="pair-table"></div>
+            </section>
+        </div>
+        <section class="analysis-section" aria-labelledby="benchmark-heading">
+            <h2 id="benchmark-heading">Benchmark results</h2>
+            <p class="muted">Times are in milliseconds. Each measured operation ran three warm-ups and seven timed trials. Search and recommendation times cover one batch of queries.</p>
+            <div id="benchmarks"></div>
+        </section>
+    </main>
+    <footer class="container">CSS 222 Algorithms · <a href="https://grouplens.org/datasets/hetrec-2011/">Last.fm HetRec 2011</a></footer>
+</body>
+</html>
